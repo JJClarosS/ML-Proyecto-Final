@@ -1,0 +1,20 @@
+[
+  {
+    "version": "1.0.0",
+    "modelo": "Lasso (Parte I / EC2)",
+    "estado": "archivado",
+    "datos_md5": "ed288c89a92f637e16255e3ae92b0c2d",
+    "rmse_log_test": 0.1075,
+    "mape_test": 7.77,
+    "artefacto": "models/modelo_elegido.joblib"
+  },
+  {
+    "version": "2.0.0",
+    "modelo": "Ensamble Lasso+MLP (w=0.5) + comparables (autoencoder)",
+    "estado": "producción",
+    "datos_md5": "ed288c89a92f637e16255e3ae92b0c2d",
+    "rmse_log_test": 0.1079,
+    "mape_test": 7.56,
+    "artefacto": "models/pii/"
+  }
+]

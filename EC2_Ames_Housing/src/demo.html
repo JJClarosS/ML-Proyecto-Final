@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasador Ames — Demo Parte II</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 0; background: #f4f6f9; color: #1c2430; }
+  header { background: #021c35; color: white; padding: 18px 32px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+  header p { margin: 4px 0 0; opacity: .8; font-size: 14px; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 24px; padding: 24px 32px; }
+  form, section { background: white; border-radius: 8px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  label { display: block; font-size: 13px; margin-top: 10px; color: #4a5565; }
+  input, select { width: 100%; padding: 6px 8px; margin-top: 3px; border: 1px solid #cbd2dc; border-radius: 4px; box-sizing: border-box; }
+  button { margin-top: 16px; width: 100%; padding: 10px; background: #021c35; color: white; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; }
+  .precio { font-size: 40px; font-weight: 700; color: #021c35; margin: 6px 0; }
+  .sub { color: #4a5565; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #e3e7ed; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #eef1f5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tasador de viviendas Ames + propiedades similares</h1>
+  <p>Demo del sistema integrado · SIS-351 Machine Learning · Parte II</p>
+</header>
+<main>
+  <form id="f">
+    <label>Barrio <select name="barrio">
+      <option>NAmes</option><option selected>CollgCr</option><option>OldTown</option><option>Edwards</option>
+      <option>Somerst</option><option>NridgHt</option><option>Gilbert</option><option>Sawyer</option>
+      <option>NWAmes</option><option>Mitchel</option><option>BrkSide</option><option>Crawfor</option>
+      <option>IDOTRR</option><option>Timber</option><option>NoRidge</option><option>StoneBr</option></select></label>
+    <label>Área habitable (ft²) <input name="area_habitable" type="number" value="1800"></label>
+    <label>Calidad general (1–10) <input name="calidad_general" type="number" value="7" min="1" max="10"></label>
+    <label>Año de construcción <input name="anio_construccion" type="number" value="2003"></label>
+    <label>Área del sótano (ft²) <input name="area_sotano" type="number" value="900"></label>
+    <label>Área segundo piso (ft²) <input name="area_segundo_piso" type="number" value="800"></label>
+    <label>Garaje (autos) <input name="garaje_autos" type="number" value="2"></label>
+    <label>Baños completos <input name="banos_completos" type="number" value="2"></label>
+    <label>Calidad de cocina <select name="calidad_cocina"><option>Fa</option><option>TA</option><option selected>Gd</option><option>Ex</option></select></label>
+    <button type="submit">Tasar vivienda</button>
+  </form>
+  <section>
+    <div class="sub">Precio estimado</div>
+    <div class="precio" id="precio">—</div>
+    <div class="sub" id="detalle">Completa el formulario y presiona "Tasar vivienda".</div>
+    <h3>Propiedades similares (búsqueda en el espacio del autoencoder)</h3>
+    <table id="tabla"><thead><tr><th>Barrio</th><th>Estilo</th><th>Área</th><th>Calidad</th><th>Año</th><th>Precio venta</th><th>Distancia</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script>
+const fmt = v => "$ " + Math.round(v).toLocaleString("es");
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const datos = {};
+  for (const [k, v] of new FormData(e.target)) datos[k] = isNaN(v) ? v : Number(v);
+  const opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) };
+  const [t, s] = await Promise.all([fetch("/tasar", opts).then(r => r.json()), fetch("/similares?k=6", opts).then(r => r.json())]);
+  if (t.detail) { document.getElementById("detalle").textContent = "Error en los datos: " + JSON.stringify(t.detail); return; }
+  document.getElementById("precio").textContent = fmt(t.precio_estimado);
+  document.getElementById("detalle").textContent =
+    `Intervalo 80 %: ${fmt(t.intervalo_80[0])} – ${fmt(t.intervalo_80[1])} · Segmento: ${t.segmento} · Modelo ${t.modelo} v${t.version} · ${t.latencia_ms} ms` +
+    ` · Mediana de comparables: ${fmt(s.precio_mediano_comparables)}`;
+  document.querySelector("#tabla tbody").innerHTML = s.comparables.map(c =>
+    `<tr><td>${c["Neighborhood"]}</td><td>${c["House Style"]}</td><td>${c["Gr Liv Area"]}</td><td>${c["Overall Qual"]}</td><td>${c["Year Built"]}</td><td>${fmt(c["SalePrice"])}</td><td>${c["distancia"]}</td></tr>`).join("");
+});
+</script>
+</body>
+</html>

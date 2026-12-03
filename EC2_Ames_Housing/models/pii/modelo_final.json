@@ -1,0 +1,51 @@
+{
+  "nombre": "Ensamble Lasso+MLP (w=0.5)",
+  "version": "2.0.0",
+  "fecha": "2026-12-02",
+  "datos_md5": "ed288c89a92f637e16255e3ae92b0c2d",
+  "peso_mlp": 0.5,
+  "intervalo_80_log": [
+    -0.1046407683108697,
+    0.11595560464210952
+  ],
+  "espacio_comparables": "autoencoder",
+  "lambda_autoencoder": 5.0,
+  "mlp": {
+    "n_entrada": 242,
+    "capas": [
+      256,
+      128
+    ],
+    "dropout": 0.3,
+    "archivos": [
+      "mlp_0.pt",
+      "mlp_1.pt",
+      "mlp_2.pt",
+      "mlp_3.pt",
+      "mlp_4.pt"
+    ],
+    "y_mean": 12.016233644023673,
+    "y_std": 0.40876479319476705
+  },
+  "autoencoder": {
+    "n_entrada": 14,
+    "dim_latente": 6,
+    "ocultas": [
+      32,
+      16
+    ]
+  },
+  "metricas_test": {
+    "RMSE_log": 0.10788687442610692,
+    "MAE_USD": 12235.311275787495,
+    "MAPE_%": 7.557885711901075,
+    "R2": 0.9485277459993271
+  },
+  "comparables_test_mape": 9.465481690123134,
+  "cobertura_intervalo_test": 0.8017094017094017,
+  "versiones": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  }
+}

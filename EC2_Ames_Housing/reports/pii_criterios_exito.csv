@@ -1,0 +1,8 @@
+#,Criterio,Resultado,¿Cumple?
+C1,MLP competitivo (RMSE log val ≤ 0.121),0.1149,True
+C2,Cambiar modelo solo si mejora ≥ 2 % en val,mejora 2.7% → Ensamble Lasso+MLP (w=0.5),True
+C3,MAPE test del modelo en producción < 10 %,7.56 %,True
+C4,MAPE comparables ≤ 10.2 %,9.47 %,True
+C5,Cobertura intervalo 80 % entre 75 y 85 %,80.2%,True
+C6,Latencia /tasar < 200 ms,47.0 ms,True
+C7,El monitoreo detecta cambios 2009–2010,5 de 6 trimestres con alguna señal,True
