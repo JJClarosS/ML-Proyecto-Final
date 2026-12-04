@@ -6,6 +6,27 @@
 **Presentación:** `docs/PRESENTACION_PII.pdf` (27 diapositivas, 16 figuras y 10 tablas numeradas)
 **Duración objetivo:** ~12 min de exposición + 5–8 min de preguntas.
 
+## Cronograma oficial (comunicado de la asignatura)
+
+| Actividad | Fecha | Hora |
+|---|---|---|
+| Prueba final | Miércoles 9 de diciembre | 17:45 |
+| **Defensa final – Grupo 4** | **Viernes 11 de diciembre** | **18:55 – 19:25 (30 min)** |
+
+Cómo repartir los 30 minutos (el control del horario es estricto):
+
+| Bloque | Tiempo | Hora aprox. |
+|---|---|---|
+| Conectarse y compartir pantalla (PDF + demo ya abiertos) | 1 min | 18:55 |
+| Exposición (diapositivas 1–27, sin la demo en vivo) | 13 min | 18:56 – 19:09 |
+| Demo en vivo (diapositiva 19: tasar una casa y probar un dato imposible) | 3 min | 19:09 – 19:12 |
+| Preguntas del docente | 10 min | 19:12 – 19:22 |
+| Margen para imprevistos | 3 min | hasta 19:25 |
+
+- Solo debe estar presente el grupo que defiende: entren a las 18:50 y esperen a que termine el Grupo 1 (18:50).
+- El comunicado pide conectarse y verificar el entorno con anticipación: a las 18:30 levanten la API, abran la demo, Swagger y el PDF, y prueben compartir pantalla.
+- Si a las 19:09 van atrasados, salten la demo en vivo y muestren las capturas de las diapositivas 19 y 20.
+
 | Expositor | Diapositivas | Tiempo | Contenido |
 |---|---|---|---|
 | Expositor 1 | 1–8 y 24 | ~4:00 | Introducción, CRISP-DM, negocio, datos, preparación y conclusiones |
