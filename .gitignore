@@ -5,3 +5,5 @@ catboost_info/
 mlruns/
 *.log
 logs/
+.pytest_cache/
+CLAUDE.md
